@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>getwaitingposition</title>
+<style>
+thead { position: sticky; top: 0px; }
+th { background-color: gray; cursor: pointer; }
+td { background-color: lightgray; }
+th, td { padding: 1pt 0.5em;}
+</style>
+<script>
+window.addEventListener("load", async () => {
+	const _str2long = (e, t) => {
+		const r = e.length, i = [];
+		for (let a = 0; a < r; a += 4)
+			i[a >> 2] = e.charCodeAt(a) | e.charCodeAt(a + 1) << 8 | e.charCodeAt(a + 2) << 16 | e.charCodeAt(a + 3) << 24;
+		if (t) i[i.length] = r;
+		return i;
+	};
+	const _long2str = (e, t) => {
+		let r = e.length, i = r - 1 << 2;
+		if (t) {
+			const a = e[r - 1];
+			if (a < i - 3 || i < a) return null;
+			i = a;
+		}
+		for (let o = 0; o < r; o++)
+			e[o] = String.fromCharCode(255 & e[o], e[o] >>> 8 & 255, e[o] >>> 16 & 255, e[o] >>> 24 & 255);
+		return t ? e.join("").substring(0, i) : e.join("");
+	};
+	const ex = (e) => {
+		const t = _str2long(btoa(e), true), r = _str2long("ajh1swb", false);
+		for (let o, s, c, u = t.length - 1, l = t[u], d = t[0], p = Math.floor(6 + 52 / (u + 1)), h = 0; 0 < p--;) {
+			for (s = (h = h + 2654435769 & 4294967295) >>> 2 & 3, c = 0; c < u; c++) {
+				o = (l >>> 5 ^ (d = t[c + 1]) << 2) + (d >>> 3 ^ l << 4) ^ (h ^ d) + (r[3 & c ^ s] ^ l);
+				l = t[c] = t[c] + o & 4294967295;
+			}
+			o = (l >>> 5 ^ (d = t[0]) << 2) + (d >>> 3 ^ l << 4) ^ (h ^ d) + (r[3 & c ^ s] ^ l);
+			l = t[u] = t[u] + o & 4294967295;
+		}
+		return btoa(_long2str(t, false));
+	};
+ 
+	const toLocalISOString = (date) => {
+		const formatter = new Intl.DateTimeFormat('en', { year: 'numeric', month: '2-digit', day: '2-digit' });
+		const parts = formatter.formatToParts(date);
+		const yyyy = parts.find(p => p.type === 'year').value;
+		const mm = parts.find(p => p.type === 'month').value;
+		const dd = parts.find(p => p.type === 'day').value;
+		return `${yyyy}-${mm}-${dd}`;
+	}
+	const url = "https://waitcode.familygourmet.app/api/WaitingPosition/act/getwaitingposition";
+	const response = await fetch(url, {
+		"method": "POST",
+		"body": ex(JSON.stringify({
+			act: "getwaitingposition",
+			ShopID: "O056",
+			EnterpriseID: "1108608537",
+			ShowYesterdayWaittingList: "0",
+			orderby: "AlertTime desc",
+			CreateDate: toLocalISOString(new Date()),
+		})),
+	});
+	const result = await response.json();
+	// document.body.textContent = result.Remark;
+
+	const remark = eval(result.Remark).reverse();
+	const table = document.body.appendChild(document.createElement("table"));
+	const thead = table.createTHead().insertRow();
+    ["日期", "手機號碼", "桌號", "人數", "狀態"].forEach(v => thead.appendChild(document.createElement("th")).textContent = v);
+	const tbody = table.createTBody();
+	for (let i of remark) {
+		if (!i.DeskID) continue;
+		const tr = tbody.insertRow();
+		const state = {
+			1: "等待中",
+			5: "已入座",
+			6: "現號碼",
+			7: "已過號",
+		}[i.OrderStateID];
+		[i.CreateDate, i.Account, i.DeskID + i.Number, i.ManCount + i.KidCount, state].forEach(v => tr.insertCell().textContent = v);
+		switch (i.OrderStateID) {
+			case 1: tr.cells[4].style.color = "blue"; break;
+			case 5: tr.cells[4].style.color = "green"; break;
+			case 6: tr.cells[4].style.backgroundColor = "yellow"; break;
+			case 7: tr.cells[4].style.color = "red"; break;
+		}
+	}
+});
+</script>
+</head>
+<body></body>
+</html>
