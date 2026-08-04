@@ -68,8 +68,9 @@ window.addEventListener("load", async () => {
 	const remark = eval(result.Remark).reverse();
 	const table = document.body.appendChild(document.createElement("table"));
 	const thead = table.createTHead().insertRow();
-    ["日期", "手機號碼", "桌號", "人數", "狀態"].forEach(v => thead.appendChild(document.createElement("th")).textContent = v);
+	["日期", "手機號碼", "桌號", "人數", "狀態"].forEach(v => thead.appendChild(document.createElement("th")).textContent = v);
 	const tbody = table.createTBody();
+	let s = 0;
 	for (let i of remark) {
 		if (!i.DeskID) continue;
 		const tr = tbody.insertRow();
@@ -82,11 +83,12 @@ window.addEventListener("load", async () => {
 		[i.CreateDate, i.Account, i.DeskID + i.Number, i.ManCount + i.KidCount, state].forEach(v => tr.insertCell().textContent = v);
 		switch (i.OrderStateID) {
 			case 1: tr.cells[4].style.color = "blue"; break;
-			case 5: tr.cells[4].style.color = "green"; break;
+			case 5: tr.cells[4].style.color = "green"; s += i.ManCount + i.KidCount; break;
 			case 6: tr.cells[4].style.backgroundColor = "yellow"; break;
 			case 7: tr.cells[4].style.color = "red"; break;
 		}
 	}
+	thead.children[0].textContent += ` (${s}人)`;
 });
 </script>
 </head>
