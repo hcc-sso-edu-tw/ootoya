@@ -1,179 +1,422 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<title>getwaitingposition</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ootoya Waiting List</title>
 <style>
+  :root {
+    --bg: #f0f4f8;
+    --card: #ffffff;
+    --primary: #1e3a5f;
+    --primary-hover: #2c5282;
+    --text: #1a202c;
+    --text-muted: #64748b;
+    --border: #e2e8f0;
+    --row-alt: #f8fafc;
+    --hover: #ebf4ff;
+    --waiting: #2563eb;
+    --seated: #16a34a;
+    --current: #ca8a04;
+    --passed: #dc2626;
+    --shadow: 0 4px 20px rgba(15, 23, 42, 0.08);
+    --radius: 14px;
+  }
 
-/* 表格外觀 */
-table {
-    width: 100%;
-    border-collapse: separate;
-    border-spacing: 0;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    font-size: 14px;
-    color: #334155;
-    background: #ffffff;
-    border-radius: 12px;
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 24px 16px 48px;
+    line-height: 1.5;
+  }
+
+  .container {
+    max-width: 920px;
+    margin: 0 auto;
+  }
+
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .title-block h1 {
+    font-size: 1.45rem;
+    font-weight: 700;
+    color: var(--primary);
+    letter-spacing: 0.02em;
+  }
+
+  .title-block p {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #ecfdf5;
+    color: var(--seated);
+    font-size: 0.875rem;
+    font-weight: 600;
+    padding: 8px 14px;
+    border-radius: 999px;
+    border: 1px solid #bbf7d0;
+  }
+
+  .badge::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--seated);
+  }
+
+  .card {
+    background: var(--card);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
     overflow: hidden;
-    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.07);
-}
+    border: 1px solid var(--border);
+  }
 
-/* 固定表頭 */
-thead {
+  .table-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+    min-width: 560px;
+  }
+
+  thead {
     position: sticky;
     top: 0;
     z-index: 2;
-}
+  }
 
-/* 表頭 */
-th {
-    background: #243b64;
-    color: #ffffff;
+  th {
+    background: var(--primary);
+    color: #fff;
     font-weight: 600;
     text-align: left;
-    padding: 13px 16px;
-    cursor: pointer;
+    padding: 14px 18px;
     white-space: nowrap;
-    border-bottom: 2px solid #1e3154;
-    transition: background 0.2s ease;
-}
-
-th:hover {
-    background: #345582;
-}
-
-/* 表格內容 */
-td {
-    background: #ffffff;
-    padding: 12px 16px;
-    border-bottom: 1px solid #e8edf3;
-    transition: background 0.2s ease;
-}
-
-/* 斑馬紋 */
-tbody tr:nth-child(even) td {
-    background: #f5f8fc;
-}
-
-/* 滑鼠懸停 */
-tbody tr:hover td {
-    background: #e8f2ff;
-}
-
-/* 最後一列不顯示底線 */
-tbody tr:last-child td {
+    letter-spacing: 0.02em;
     border-bottom: none;
-}
+  }
 
-/* 圓角表頭 */
-thead th:first-child {
-    border-top-left-radius: 12px;
-}
+  td {
+    padding: 13px 18px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+  }
 
-thead th:last-child {
-    border-top-right-radius: 12px;
-}
+  tbody tr:nth-child(even) td {
+    background: var(--row-alt);
+  }
 
-/* 文字與欄位 */
-th, td {
-    line-height: 1.5;
-}
+  tbody tr:hover td {
+    background: var(--hover);
+  }
 
-/* 手機版 */
-@media (max-width: 768px) {
-    table {
-        font-size: 13px;
+  tbody tr:last-child td {
+    border-bottom: none;
+  }
+
+  /* Status pills */
+  .status {
+    display: inline-block;
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  .status-waiting {
+    background: #dbeafe;
+    color: var(--waiting);
+  }
+
+  .status-seated {
+    background: #dcfce7;
+    color: var(--seated);
+  }
+
+  .status-current {
+    background: #fef9c3;
+    color: var(--current);
+  }
+
+  .status-passed {
+    background: #fee2e2;
+    color: var(--passed);
+  }
+
+  .status-unknown {
+    background: #f1f5f9;
+    color: var(--text-muted);
+  }
+
+  .people {
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+  }
+
+  .desk {
+    font-weight: 600;
+    color: var(--primary);
+    letter-spacing: 0.03em;
+  }
+
+  .phone {
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.02em;
+  }
+
+  .date {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    white-space: nowrap;
+  }
+
+  .state-msg {
+    text-align: center;
+    padding: 48px 24px;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+  }
+
+  .state-msg.error {
+    color: var(--passed);
+  }
+
+  .spinner {
+    width: 28px;
+    height: 28px;
+    border: 3px solid var(--border);
+    border-top-color: var(--primary);
+    border-radius: 50%;
+    margin: 0 auto 12px;
+    animation: spin 0.7s linear infinite;
+  }
+
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 16px;
+    margin-top: 16px;
+    padding: 0 4px;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+
+  .legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .legend .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+  }
+
+  .dot-waiting { background: var(--waiting); }
+  .dot-seated { background: var(--seated); }
+  .dot-current { background: var(--current); }
+  .dot-passed { background: var(--passed); }
+
+  @media (max-width: 640px) {
+    body {
+      padding: 16px 10px 32px;
+    }
+
+    .title-block h1 {
+      font-size: 1.25rem;
     }
 
     th, td {
-        padding: 10px 12px;
-        white-space: nowrap;
+      padding: 11px 12px;
+      font-size: 0.82rem;
     }
-}
+
+    .status {
+      font-size: 0.75rem;
+      padding: 3px 8px;
+    }
+  }
 </style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="title-block">
+      <h1>Ootoya Waiting List</h1>
+      <p>Live queue · Auto-refresh</p>
+    </div>
+    <div id="seated-badge" class="badge" style="display:none;"></div>
+  </header>
+
+  <div class="card">
+    <div class="table-wrap">
+      <div id="content">
+        <div class="state-msg">
+          <div class="spinner"></div>
+          Loading…
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="legend">
+    <span><span class="dot dot-waiting"></span>Waiting</span>
+    <span><span class="dot dot-seated"></span>Seated</span>
+    <span><span class="dot dot-current"></span>Now Calling</span>
+    <span><span class="dot dot-passed"></span>Missed</span>
+  </div>
+</div>
+
 <script>
 window.addEventListener("load", async () => {
-	const _str2long = (e, t) => {
-		const r = e.length, i = [];
-		for (let a = 0; a < r; a += 4)
-			i[a >> 2] = e.charCodeAt(a) | e.charCodeAt(a + 1) << 8 | e.charCodeAt(a + 2) << 16 | e.charCodeAt(a + 3) << 24;
-		if (t) i[i.length] = r;
-		return i;
-	};
-	const _long2str = (e, t) => {
-		let r = e.length, i = r - 1 << 2;
-		if (t) {
-			const a = e[r - 1];
-			if (a < i - 3 || i < a) return null;
-			i = a;
-		}
-		for (let o = 0; o < r; o++)
-			e[o] = String.fromCharCode(255 & e[o], e[o] >>> 8 & 255, e[o] >>> 16 & 255, e[o] >>> 24 & 255);
-		return t ? e.join("").substring(0, i) : e.join("");
-	};
-	const ex = (e) => {
-		const t = _str2long(btoa(e), true), r = _str2long("ajh1swb", false);
-		for (let o, s, c, u = t.length - 1, l = t[u], d = t[0], p = Math.floor(6 + 52 / (u + 1)), h = 0; 0 < p--;) {
-			for (s = (h = h + 2654435769 & 4294967295) >>> 2 & 3, c = 0; c < u; c++) {
-				o = (l >>> 5 ^ (d = t[c + 1]) << 2) + (d >>> 3 ^ l << 4) ^ (h ^ d) + (r[3 & c ^ s] ^ l);
-				l = t[c] = t[c] + o & 4294967295;
-			}
-			o = (l >>> 5 ^ (d = t[0]) << 2) + (d >>> 3 ^ l << 4) ^ (h ^ d) + (r[3 & c ^ s] ^ l);
-			l = t[u] = t[u] + o & 4294967295;
-		}
-		return btoa(_long2str(t, false));
-	};
- 
-	const toLocalISOString = (date) => {
-		const formatter = new Intl.DateTimeFormat('en', { year: 'numeric', month: '2-digit', day: '2-digit' });
-		const parts = formatter.formatToParts(date);
-		const yyyy = parts.find(p => p.type === 'year').value;
-		const mm = parts.find(p => p.type === 'month').value;
-		const dd = parts.find(p => p.type === 'day').value;
-		return `${yyyy}-${mm}-${dd}`;
-	}
-	const url = "https://cors-proxy.yenhsiaomu0121.workers.dev/api/WaitingPosition/act/getwaitingposition";
-	const response = await fetch(url, {
-		"method": "POST",
-		"body": ex(JSON.stringify({
-			act: "getwaitingposition",
-			ShopID: "O056",
-			EnterpriseID: "1108608537",
-			ShowYesterdayWaittingList: "0",
-			orderby: "AlertTime desc",
-			CreateDate: toLocalISOString(new Date()),
-		})),
-	});
-	const result = await response.json();
-	// document.body.textContent = result.Remark;
+  const _str2long = (e, t) => {
+    const r = e.length, i = [];
+    for (let a = 0; a < r; a += 4)
+      i[a >> 2] = e.charCodeAt(a) | e.charCodeAt(a + 1) << 8 | e.charCodeAt(a + 2) << 16 | e.charCodeAt(a + 3) << 24;
+    if (t) i[i.length] = r;
+    return i;
+  };
+  const _long2str = (e, t) => {
+    let r = e.length, i = r - 1 << 2;
+    if (t) {
+      const a = e[r - 1];
+      if (a < i - 3 || i < a) return null;
+      i = a;
+    }
+    for (let o = 0; o < r; o++)
+      e[o] = String.fromCharCode(255 & e[o], e[o] >>> 8 & 255, e[o] >>> 16 & 255, e[o] >>> 24 & 255);
+    return t ? e.join("").substring(0, i) : e.join("");
+  };
+  const ex = (e) => {
+    const t = _str2long(btoa(e), true), r = _str2long("ajh1swb", false);
+    for (let o, s, c, u = t.length - 1, l = t[u], d = t[0], p = Math.floor(6 + 52 / (u + 1)), h = 0; 0 < p--;) {
+      for (s = (h = h + 2654435769 & 4294967295) >>> 2 & 3, c = 0; c < u; c++) {
+        o = (l >>> 5 ^ (d = t[c + 1]) << 2) + (d >>> 3 ^ l << 4) ^ (h ^ d) + (r[3 & c ^ s] ^ l);
+        l = t[c] = t[c] + o & 4294967295;
+      }
+      o = (l >>> 5 ^ (d = t[0]) << 2) + (d >>> 3 ^ l << 4) ^ (h ^ d) + (r[3 & c ^ s] ^ l);
+      l = t[u] = t[u] + o & 4294967295;
+    }
+    return btoa(_long2str(t, false));
+  };
 
-	const remark = eval(result.Remark).reverse();
-	const table = document.body.appendChild(document.createElement("table"));
-	const thead = table.createTHead().insertRow();
-	["日期", "手機號碼", "桌號", "人數", "狀態"].forEach(v => thead.appendChild(document.createElement("th")).textContent = v);
-	const tbody = table.createTBody();
-	let s = 0;
-	for (let i of remark) {
-		if (!i.DeskID) continue;
-		const tr = tbody.insertRow();
-		const state = {
-			1: "等待中",
-			5: "已入座",
-			6: "現號碼",
-			7: "已過號",
-		}[i.OrderStateID];
-		[i.CreateDate, i.Account, i.DeskID + i.Number, i.ManCount + i.KidCount, state].forEach(v => tr.insertCell().textContent = v);
-		switch (i.OrderStateID) {
-			case 1: tr.cells[4].style.color = "blue"; break;
-			case 5: tr.cells[4].style.color = "green"; s += i.ManCount + i.KidCount; break;
-			case 6: tr.cells[4].style.backgroundColor = "yellow"; break;
-			case 7: tr.cells[4].style.color = "red"; break;
-		}
-	}
-	thead.children[0].textContent += ` (${s}人)`;
+  const toLocalISOString = (date) => {
+    const formatter = new Intl.DateTimeFormat('en', { year: 'numeric', month: '2-digit', day: '2-digit' });
+    const parts = formatter.formatToParts(date);
+    const yyyy = parts.find(p => p.type === 'year').value;
+    const mm = parts.find(p => p.type === 'month').value;
+    const dd = parts.find(p => p.type === 'day').value;
+    return `${yyyy}-${mm}-${dd}`;
+  };
+
+  const content = document.getElementById("content");
+  const badge = document.getElementById("seated-badge");
+
+  try {
+    const url = "https://cors-proxy.yenhsiaomu0121.workers.dev/api/WaitingPosition/act/getwaitingposition";
+    const response = await fetch(url, {
+      method: "POST",
+      body: ex(JSON.stringify({
+        act: "getwaitingposition",
+        ShopID: "O056",
+        EnterpriseID: "1108608537",
+        ShowYesterdayWaittingList: "0",
+        orderby: "AlertTime desc",
+        CreateDate: toLocalISOString(new Date()),
+      })),
+    });
+    const result = await response.json();
+    const remark = eval(result.Remark).reverse();
+
+    const table = document.createElement("table");
+    const thead = table.createTHead().insertRow();
+    ["Date", "Phone", "Table", "Party", "Status"].forEach(v => {
+      const th = document.createElement("th");
+      th.textContent = v;
+      thead.appendChild(th);
+    });
+
+    const tbody = table.createTBody();
+    let seatedCount = 0;
+
+    for (const i of remark) {
+      if (!i.DeskID) continue;
+      const tr = tbody.insertRow();
+
+      const people = (i.ManCount || 0) + (i.KidCount || 0);
+      const stateMap = {
+        1: { label: "Waiting", cls: "status-waiting" },
+        5: { label: "Seated", cls: "status-seated" },
+        6: { label: "Now Calling", cls: "status-current" },
+        7: { label: "Missed", cls: "status-passed" },
+      };
+      const st = stateMap[i.OrderStateID] || { label: "—", cls: "status-unknown" };
+
+      if (i.OrderStateID === 5) seatedCount += people;
+
+      const cells = [
+        { text: i.CreateDate, cls: "date" },
+        { text: i.Account, cls: "phone" },
+        { text: i.DeskID + i.Number, cls: "desk" },
+        { text: people, cls: "people" },
+        { html: `<span class="status ${st.cls}">${st.label}</span>` },
+      ];
+
+      cells.forEach(c => {
+        const td = tr.insertCell();
+        if (c.html) td.innerHTML = c.html;
+        else {
+          td.textContent = c.text;
+          if (c.cls) td.className = c.cls;
+        }
+      });
+    }
+
+    content.innerHTML = "";
+    content.appendChild(table);
+
+    if (seatedCount > 0) {
+      badge.textContent = `Seated ${seatedCount}`;
+      badge.style.display = "inline-flex";
+    }
+  } catch (err) {
+    content.innerHTML = `<div class="state-msg error">Failed to load. Please try again later.</div>`;
+    console.error(err);
+  }
 });
 </script>
-</head>
-<body></body>
+</body>
 </html>
