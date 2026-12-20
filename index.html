@@ -9,7 +9,6 @@
     --bg: #f0f4f8;
     --card: #ffffff;
     --primary: #1e3a5f;
-    --primary-hover: #2c5282;
     --text: #1a202c;
     --text-muted: #64748b;
     --border: #e2e8f0;
@@ -19,48 +18,42 @@
     --seated: #16a34a;
     --current: #ca8a04;
     --passed: #dc2626;
+    --highlight: #fef08a;
+    --highlight-border: #eab308;
     --shadow: 0 4px 20px rgba(15, 23, 42, 0.08);
     --radius: 14px;
   }
 
-  * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
 
   body {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Roboto, sans-serif;
     background: var(--bg);
     color: var(--text);
     min-height: 100vh;
-    padding: 24px 16px 48px;
+    padding: 20px 14px 40px;
     line-height: 1.5;
   }
 
-  .container {
-    max-width: 920px;
-    margin: 0 auto;
-  }
+  .container { max-width: 980px; margin: 0 auto; }
 
   header {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
-    margin-bottom: 20px;
+    gap: 10px;
+    margin-bottom: 14px;
   }
 
   .title-block h1 {
-    font-size: 1.45rem;
+    font-size: 1.35rem;
     font-weight: 700;
     color: var(--primary);
-    letter-spacing: 0.02em;
   }
 
   .title-block p {
-    font-size: 0.85rem;
+    font-size: 0.82rem;
     color: var(--text-muted);
     margin-top: 2px;
   }
@@ -71,9 +64,9 @@
     gap: 6px;
     background: #ecfdf5;
     color: var(--seated);
-    font-size: 0.875rem;
+    font-size: 0.85rem;
     font-weight: 600;
-    padding: 8px 14px;
+    padding: 7px 12px;
     border-radius: 999px;
     border: 1px solid #bbf7d0;
   }
@@ -86,6 +79,56 @@
     background: var(--seated);
   }
 
+  .search-bar {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  .search-bar input {
+    flex: 1;
+    min-width: 0;
+    padding: 11px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    font-size: 1rem;
+    font-family: inherit;
+    background: var(--card);
+    color: var(--text);
+    outline: none;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+
+  .search-bar input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(30, 58, 95, 0.12);
+  }
+
+  .search-bar input::placeholder { color: #94a3b8; }
+
+  .search-bar button {
+    padding: 11px 18px;
+    border: none;
+    border-radius: 10px;
+    background: var(--primary);
+    color: #fff;
+    font-size: 0.9rem;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.15s;
+  }
+
+  .search-bar button:hover { background: #2c5282; }
+
+  .search-msg {
+    font-size: 0.8rem;
+    color: var(--passed);
+    margin: -8px 0 12px 2px;
+    min-height: 1.2em;
+  }
+
   .card {
     background: var(--card);
     border-radius: var(--radius);
@@ -94,109 +137,145 @@
     border: 1px solid var(--border);
   }
 
-  .table-wrap {
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-  }
+  .table-wrap { overflow-x: auto; }
 
   table {
     width: 100%;
     border-collapse: collapse;
-    font-size: 0.9rem;
-    min-width: 560px;
+    font-size: 0.88rem;
   }
 
-  thead {
-    position: sticky;
-    top: 0;
-    z-index: 2;
-  }
+  thead { position: sticky; top: 0; z-index: 2; }
 
   th {
     background: var(--primary);
     color: #fff;
     font-weight: 600;
     text-align: left;
-    padding: 14px 18px;
+    padding: 12px 14px;
     white-space: nowrap;
-    letter-spacing: 0.02em;
-    border-bottom: none;
   }
 
   td {
-    padding: 13px 18px;
+    padding: 11px 14px;
     border-bottom: 1px solid var(--border);
     vertical-align: middle;
   }
 
-  tbody tr:nth-child(even) td {
-    background: var(--row-alt);
-  }
+  tbody tr:nth-child(even) td { background: var(--row-alt); }
+  tbody tr:hover td { background: var(--hover); }
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr.hl td { background: var(--highlight) !important; }
 
-  tbody tr:hover td {
-    background: var(--hover);
-  }
-
-  tbody tr:last-child td {
-    border-bottom: none;
-  }
-
-  /* Status pills */
   .status {
     display: inline-block;
-    font-size: 0.8rem;
+    font-size: 0.75rem;
     font-weight: 600;
-    padding: 4px 10px;
+    padding: 3px 9px;
     border-radius: 999px;
     white-space: nowrap;
   }
 
-  .status-waiting {
-    background: #dbeafe;
-    color: var(--waiting);
-  }
+  .status-waiting { background: #dbeafe; color: var(--waiting); }
+  .status-seated  { background: #dcfce7; color: var(--seated); }
+  .status-current { background: #fef9c3; color: var(--current); }
+  .status-passed  { background: #fee2e2; color: var(--passed); }
+  .status-unknown { background: #f1f5f9; color: var(--text-muted); }
 
-  .status-seated {
-    background: #dcfce7;
-    color: var(--seated);
-  }
-
-  .status-current {
-    background: #fef9c3;
-    color: var(--current);
-  }
-
-  .status-passed {
-    background: #fee2e2;
-    color: var(--passed);
-  }
-
-  .status-unknown {
-    background: #f1f5f9;
-    color: var(--text-muted);
-  }
-
-  .people {
-    font-variant-numeric: tabular-nums;
-    font-weight: 600;
-  }
-
-  .desk {
-    font-weight: 600;
-    color: var(--primary);
-    letter-spacing: 0.03em;
-  }
+  .num { font-variant-numeric: tabular-nums; color: var(--text-muted); font-weight: 700; }
+  .num-active { color: var(--waiting); }
+  .people { font-variant-numeric: tabular-nums; font-weight: 600; }
+  .desk   { font-weight: 600; color: var(--primary); }
+  .date   { color: var(--text-muted); font-size: 0.82rem; white-space: nowrap; }
+  .eta    { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .eta-est { color: var(--waiting); font-weight: 600; }
+  .eta-done { color: var(--text-muted); }
 
   .phone {
     font-variant-numeric: tabular-nums;
-    letter-spacing: 0.02em;
+    cursor: pointer;
+    color: var(--primary);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    text-decoration-color: transparent;
+    transition: text-decoration-color 0.15s;
+  }
+  .phone:hover { text-decoration-color: var(--primary); }
+
+  .mobile-list { display: none; }
+
+  .m-card {
+    background: var(--card);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    padding: 14px 16px;
+    margin-bottom: 10px;
+    transition: background 0.15s, border-color 0.15s;
+  }
+  .m-card.hl {
+    background: var(--highlight);
+    border-color: var(--highlight-border);
   }
 
-  .date {
-    color: var(--text-muted);
-    font-size: 0.85rem;
-    white-space: nowrap;
+  .m-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    gap: 8px;
   }
+
+  .m-desk-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .m-num {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    background: var(--row-alt);
+    border-radius: 6px;
+    padding: 2px 7px;
+  }
+  .m-num.active {
+    color: var(--waiting);
+    background: #dbeafe;
+  }
+
+  .m-desk {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--primary);
+  }
+
+  .m-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.88rem;
+    padding: 3px 0;
+  }
+
+  .m-label {
+    color: var(--text-muted);
+    flex-shrink: 0;
+    margin-right: 12px;
+  }
+
+  .m-value {
+    text-align: right;
+    word-break: break-all;
+  }
+
+  .m-value.phone {
+    color: var(--primary);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    text-decoration-color: transparent;
+  }
+  .m-value.phone:hover { text-decoration-color: var(--primary); }
 
   .state-msg {
     text-align: center;
@@ -204,10 +283,7 @@
     color: var(--text-muted);
     font-size: 0.95rem;
   }
-
-  .state-msg.error {
-    color: var(--passed);
-  }
+  .state-msg.error { color: var(--passed); }
 
   .spinner {
     width: 28px;
@@ -218,56 +294,45 @@
     margin: 0 auto 12px;
     animation: spin 0.7s linear infinite;
   }
-
-  @keyframes spin {
-    to { transform: rotate(360deg); }
-  }
+  @keyframes spin { to { transform: rotate(360deg); } }
 
   .legend {
     display: flex;
     flex-wrap: wrap;
-    gap: 10px 16px;
+    gap: 8px 14px;
     margin-top: 16px;
-    padding: 0 4px;
-    font-size: 0.8rem;
+    padding: 0 2px;
+    font-size: 0.78rem;
     color: var(--text-muted);
   }
-
   .legend span {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
+    gap: 5px;
   }
-
   .legend .dot {
-    width: 10px;
-    height: 10px;
+    width: 9px;
+    height: 9px;
     border-radius: 50%;
   }
-
   .dot-waiting { background: var(--waiting); }
-  .dot-seated { background: var(--seated); }
+  .dot-seated  { background: var(--seated); }
   .dot-current { background: var(--current); }
-  .dot-passed { background: var(--passed); }
+  .dot-passed  { background: var(--passed); }
+
+  .note {
+    margin-top: 8px;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    padding: 0 2px;
+  }
 
   @media (max-width: 640px) {
-    body {
-      padding: 16px 10px 32px;
-    }
-
-    .title-block h1 {
-      font-size: 1.25rem;
-    }
-
-    th, td {
-      padding: 11px 12px;
-      font-size: 0.82rem;
-    }
-
-    .status {
-      font-size: 0.75rem;
-      padding: 3px 8px;
-    }
+    body { padding: 14px 10px 32px; }
+    .title-block h1 { font-size: 1.2rem; }
+    .card { display: none; }
+    .mobile-list { display: block; }
+    .search-bar button { padding: 11px 14px; }
   }
 </style>
 </head>
@@ -281,6 +346,12 @@
     <div id="seated-badge" class="badge" style="display:none;"></div>
   </header>
 
+  <div class="search-bar">
+    <input id="phone-search" type="search" inputmode="tel" placeholder="Enter phone number…" autocomplete="off" />
+    <button id="phone-search-btn" type="button">Find</button>
+  </div>
+  <div id="search-msg" class="search-msg"></div>
+
   <div class="card">
     <div class="table-wrap">
       <div id="content">
@@ -292,12 +363,20 @@
     </div>
   </div>
 
+  <div id="mobile-list" class="mobile-list">
+    <div class="state-msg">
+      <div class="spinner"></div>
+      Loading…
+    </div>
+  </div>
+
   <div class="legend">
     <span><span class="dot dot-waiting"></span>Waiting</span>
     <span><span class="dot dot-seated"></span>Seated</span>
     <span><span class="dot dot-current"></span>Now Calling</span>
     <span><span class="dot dot-passed"></span>Missed</span>
   </div>
+  <p class="note"># = groups from current call to this party (same table size). ETA uses recent seating pace.</p>
 </div>
 
 <script>
@@ -336,14 +415,104 @@ window.addEventListener("load", async () => {
   const toLocalISOString = (date) => {
     const formatter = new Intl.DateTimeFormat('en', { year: 'numeric', month: '2-digit', day: '2-digit' });
     const parts = formatter.formatToParts(date);
-    const yyyy = parts.find(p => p.type === 'year').value;
-    const mm = parts.find(p => p.type === 'month').value;
-    const dd = parts.find(p => p.type === 'day').value;
-    return `${yyyy}-${mm}-${dd}`;
+    return `${parts.find(p => p.type === 'year').value}-${parts.find(p => p.type === 'month').value}-${parts.find(p => p.type === 'day').value}`;
   };
 
   const content = document.getElementById("content");
+  const mobileList = document.getElementById("mobile-list");
   const badge = document.getElementById("seated-badge");
+  const searchInput = document.getElementById("phone-search");
+  const searchBtn = document.getElementById("phone-search-btn");
+  const searchMsg = document.getElementById("search-msg");
+
+  const stateMap = {
+    1: { label: "Waiting", cls: "status-waiting" },
+    5: { label: "Seated", cls: "status-seated" },
+    6: { label: "Now Calling", cls: "status-current" },
+    7: { label: "Missed", cls: "status-passed" },
+  };
+
+  let activePhone = null;
+
+  function normalizePhone(p) {
+    return String(p || "").replace(/\D/g, "");
+  }
+
+  function applyHighlight() {
+    document.querySelectorAll("tbody tr").forEach(tr => {
+      tr.classList.toggle("hl", activePhone !== null && normalizePhone(tr.dataset.phone) === activePhone);
+    });
+    document.querySelectorAll(".m-card").forEach(card => {
+      card.classList.toggle("hl", activePhone !== null && normalizePhone(card.dataset.phone) === activePhone);
+    });
+  }
+
+  function toggleHighlight(phone) {
+    const n = normalizePhone(phone);
+    if (!n) return;
+    activePhone = (activePhone === n) ? null : n;
+    applyHighlight();
+    searchMsg.textContent = "";
+  }
+
+  function findAndJump(raw) {
+    const n = normalizePhone(raw);
+    searchMsg.textContent = "";
+    if (!n) {
+      activePhone = null;
+      applyHighlight();
+      return;
+    }
+
+    const isMobile = window.matchMedia("(max-width: 640px)").matches;
+    let target = null;
+
+    if (isMobile) {
+      const cards = [...document.querySelectorAll(".m-card")];
+      for (let i = cards.length - 1; i >= 0; i--) {
+        if (normalizePhone(cards[i].dataset.phone) === n) { target = cards[i]; break; }
+      }
+    } else {
+      const rows = [...document.querySelectorAll("tbody tr")];
+      for (let i = rows.length - 1; i >= 0; i--) {
+        if (normalizePhone(rows[i].dataset.phone) === n) { target = rows[i]; break; }
+      }
+    }
+
+    if (!target) {
+      activePhone = null;
+      applyHighlight();
+      searchMsg.textContent = "No matching phone number found.";
+      return;
+    }
+
+    activePhone = n;
+    applyHighlight();
+    target.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+
+  searchBtn.addEventListener("click", () => findAndJump(searchInput.value));
+  searchInput.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") { e.preventDefault(); findAndJump(searchInput.value); }
+  });
+
+  function fmtMins(m) {
+    if (m == null || isNaN(m)) return "—";
+    m = Math.max(0, Math.round(m));
+    if (m < 60) return `${m} min`;
+    const h = Math.floor(m / 60);
+    const mm = m % 60;
+    return mm ? `${h}h ${mm}m` : `${h}h`;
+  }
+
+  function parseDate(s) {
+    if (!s) return null;
+    return new Date(s.replace(" ", "T"));
+  }
+
+  function numVal(n) {
+    return parseInt(String(n || "0").replace(/\D/g, ""), 10) || 0;
+  }
 
   try {
     const url = "https://cors-proxy.yenhsiaomu0121.workers.dev/api/WaitingPosition/act/getwaitingposition";
@@ -359,61 +528,240 @@ window.addEventListener("load", async () => {
       })),
     });
     const result = await response.json();
-    const remark = eval(result.Remark).reverse();
+    let remark = eval(result.Remark).reverse();
+    remark = remark.filter(i => i.DeskID);
 
+    // ---- Per DeskID: current call number & recent seating pace ----
+    // Group all by DeskID
+    const byDesk = {};
+    for (const i of remark) {
+      if (!byDesk[i.DeskID]) byDesk[i.DeskID] = [];
+      byDesk[i.DeskID].push(i);
+    }
+
+    // Current number per desk = max Number among Now Calling (6),
+    // else max Number among recently Seated (5) as fallback "already passed"
+    const currentNum = {};
+    for (const desk of Object.keys(byDesk)) {
+      const items = byDesk[desk];
+      const calling = items.filter(x => x.OrderStateID === 6);
+      if (calling.length) {
+        currentNum[desk] = Math.max(...calling.map(x => numVal(x.Number)));
+      } else {
+        const seated = items.filter(x => x.OrderStateID === 5);
+        currentNum[desk] = seated.length
+          ? Math.max(...seated.map(x => numVal(x.Number)))
+          : 0;
+      }
+    }
+
+    // Recent seating intervals (CheckInTime gaps) per desk — last ~10 seatings
+    // Also overall recent pace
+    function seatingPace(desk) {
+      const seated = (byDesk[desk] || [])
+        .filter(x => x.OrderStateID === 5 && x.CheckInTime)
+        .map(x => ({ t: parseDate(x.CheckInTime), n: numVal(x.Number) }))
+        .filter(x => x.t)
+        .sort((a, b) => a.t - b.t);
+
+      if (seated.length < 2) {
+        // fallback: use all desks
+        const all = remark
+          .filter(x => x.OrderStateID === 5 && x.CheckInTime)
+          .map(x => parseDate(x.CheckInTime))
+          .filter(Boolean)
+          .sort((a, b) => a - b);
+        if (all.length < 2) return 10; // default 10 min/group
+        const recent = all.slice(-12);
+        const span = (recent[recent.length - 1] - recent[0]) / 60000;
+        const gaps = recent.length - 1;
+        return gaps > 0 ? Math.max(3, span / gaps) : 10;
+      }
+
+      // Prefer last 8–12 seatings for "current speed"
+      const recent = seated.slice(-12);
+      const intervals = [];
+      for (let i = 1; i < recent.length; i++) {
+        const diff = (recent[i].t - recent[i - 1].t) / 60000;
+        if (diff > 0 && diff < 60) intervals.push(diff);
+      }
+      if (!intervals.length) return 10;
+      // median is more robust than mean
+      intervals.sort((a, b) => a - b);
+      return intervals[Math.floor(intervals.length / 2)];
+    }
+
+    const paceByDesk = {};
+    for (const desk of Object.keys(byDesk)) {
+      paceByDesk[desk] = seatingPace(desk);
+    }
+
+    // Groups remaining: from current number to this party's number (inclusive of this party)
+    // e.g. current=87, this=90 → 3 groups (88,89,90) if consecutive, or simply thisNum - currentNum
+    // Using number difference is what "從當前號碼到該組還有幾組" means for sequential tickets
+    function groupsRemaining(item) {
+      if (item.OrderStateID !== 1 && item.OrderStateID !== 6) return null;
+      const cur = currentNum[item.DeskID] || 0;
+      const mine = numVal(item.Number);
+      // If this is the one being called, remaining = 0 (or 1 "you are current")
+      if (item.OrderStateID === 6) return 0;
+      const left = mine - cur;
+      return left > 0 ? left : null;
+    }
+
+    function estimateETA(item) {
+      const left = groupsRemaining(item);
+      if (left == null) return null;
+      const pace = paceByDesk[item.DeskID] || 10;
+      // remaining groups × recent minutes per group
+      // if left=0 (now calling), ETA ~0–pace
+      if (left === 0) return Math.round(pace * 0.3);
+      return Math.round(left * pace);
+    }
+
+    function actualWait(item) {
+      const end = item.CheckInTime || item.OrderStateTime || item.PassTime;
+      if (!end || !item.CreateDate) return null;
+      return (parseDate(end) - parseDate(item.CreateDate)) / 60000;
+    }
+
+    // Build UI
     const table = document.createElement("table");
     const thead = table.createTHead().insertRow();
-    ["Date", "Phone", "Table", "Party", "Status"].forEach(v => {
+    ["#", "Date", "Phone", "Table", "Party", "Status", "ETA"].forEach(v => {
       const th = document.createElement("th");
       th.textContent = v;
       thead.appendChild(th);
     });
-
     const tbody = table.createTBody();
+    const cardsFrag = document.createDocumentFragment();
     let seatedCount = 0;
 
     for (const i of remark) {
-      if (!i.DeskID) continue;
-      const tr = tbody.insertRow();
-
       const people = (i.ManCount || 0) + (i.KidCount || 0);
-      const stateMap = {
-        1: { label: "Waiting", cls: "status-waiting" },
-        5: { label: "Seated", cls: "status-seated" },
-        6: { label: "Now Calling", cls: "status-current" },
-        7: { label: "Missed", cls: "status-passed" },
-      };
       const st = stateMap[i.OrderStateID] || { label: "—", cls: "status-unknown" };
-
       if (i.OrderStateID === 5) seatedCount += people;
+      const phone = i.Account || "";
 
-      const cells = [
-        { text: i.CreateDate, cls: "date" },
-        { text: i.Account, cls: "phone" },
-        { text: i.DeskID + i.Number, cls: "desk" },
-        { text: people, cls: "people" },
-        { html: `<span class="status ${st.cls}">${st.label}</span>` },
-      ];
+      const left = groupsRemaining(i);
+      let numText = "—";
+      let numActive = false;
+      if (left === 0) {
+        numText = "0";
+        numActive = true;
+      } else if (left != null) {
+        numText = String(left);
+        numActive = true;
+      }
 
-      cells.forEach(c => {
-        const td = tr.insertCell();
-        if (c.html) td.innerHTML = c.html;
-        else {
-          td.textContent = c.text;
-          if (c.cls) td.className = c.cls;
+      let etaText = "—";
+      let etaCls = "eta-done";
+      if (i.OrderStateID === 1 || i.OrderStateID === 6) {
+        const eta = estimateETA(i);
+        if (eta != null) {
+          etaText = `~${fmtMins(eta)}`;
+          etaCls = "eta-est";
         }
-      });
+      } else if (i.OrderStateID === 5 || i.OrderStateID === 7) {
+        const aw = actualWait(i);
+        if (aw != null) {
+          etaText = fmtMins(aw);
+          etaCls = "eta-done";
+        }
+      }
+
+      // Desktop
+      const tr = tbody.insertRow();
+      tr.dataset.phone = phone;
+
+      const tdNum = tr.insertCell();
+      tdNum.textContent = numText;
+      tdNum.className = "num" + (numActive ? " num-active" : "");
+
+      const tdDate = tr.insertCell();
+      tdDate.textContent = i.CreateDate;
+      tdDate.className = "date";
+
+      const tdPhone = tr.insertCell();
+      tdPhone.textContent = phone;
+      tdPhone.className = "phone";
+      tdPhone.addEventListener("click", () => toggleHighlight(phone));
+
+      const tdDesk = tr.insertCell();
+      tdDesk.textContent = i.DeskID + i.Number;
+      tdDesk.className = "desk";
+
+      const tdPeople = tr.insertCell();
+      tdPeople.textContent = people;
+      tdPeople.className = "people";
+
+      const tdStatus = tr.insertCell();
+      tdStatus.innerHTML = `<span class="status ${st.cls}">${st.label}</span>`;
+
+      const tdEta = tr.insertCell();
+      tdEta.textContent = etaText;
+      tdEta.className = `eta ${etaCls}`;
+
+      // Mobile
+      const card = document.createElement("div");
+      card.className = "m-card";
+      card.dataset.phone = phone;
+
+      const top = document.createElement("div");
+      top.className = "m-card-top";
+      top.innerHTML = `
+        <div class="m-desk-wrap">
+          <span class="m-num${numActive ? " active" : ""}">#${numText}</span>
+          <span class="m-desk">${i.DeskID}${i.Number}</span>
+        </div>
+        <span class="status ${st.cls}">${st.label}</span>
+      `;
+      card.appendChild(top);
+
+      const addRow = (label, valueHtml, valueEl) => {
+        const row = document.createElement("div");
+        row.className = "m-row";
+        const lab = document.createElement("span");
+        lab.className = "m-label";
+        lab.textContent = label;
+        row.appendChild(lab);
+        if (valueEl) row.appendChild(valueEl);
+        else {
+          const val = document.createElement("span");
+          val.className = "m-value";
+          val.innerHTML = valueHtml;
+          row.appendChild(val);
+        }
+        card.appendChild(row);
+      };
+
+      addRow("Date", i.CreateDate);
+
+      const phoneEl = document.createElement("span");
+      phoneEl.className = "m-value phone";
+      phoneEl.textContent = phone;
+      phoneEl.addEventListener("click", () => toggleHighlight(phone));
+      addRow("Phone", null, phoneEl);
+
+      addRow("Party", String(people));
+      addRow("ETA", `<span class="${etaCls}">${etaText}</span>`);
+
+      cardsFrag.appendChild(card);
     }
 
     content.innerHTML = "";
     content.appendChild(table);
+    mobileList.innerHTML = "";
+    mobileList.appendChild(cardsFrag);
 
     if (seatedCount > 0) {
       badge.textContent = `Seated ${seatedCount}`;
       badge.style.display = "inline-flex";
     }
   } catch (err) {
-    content.innerHTML = `<div class="state-msg error">Failed to load. Please try again later.</div>`;
+    const msg = `<div class="state-msg error">Failed to load. Please try again later.</div>`;
+    content.innerHTML = msg;
+    mobileList.innerHTML = msg;
     console.error(err);
   }
 });
